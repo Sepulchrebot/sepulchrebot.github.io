@@ -102,7 +102,7 @@ details{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,
 .k4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}.k4 div{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 18px;font-size:13px;color:var(--mu)}.k4 b{display:block;font-size:28px;color:#fff;font-weight:600;margin-top:6px}@media(max-width:700px){.k4{grid-template-columns:1fr 1fr}}
 .nl{border-top:1px solid var(--line);margin-top:30px}.nl div{display:grid;grid-template-columns:56px 1fr;padding:22px 0;border-bottom:1px solid var(--line)}.nl i{font:600 13px var(--mono);color:rgb(var(--tp));font-style:normal;padding-top:4px}.nl b{display:block;font-size:19px;font-weight:600}.nl span{color:var(--mu)}
 .pol h3{margin:26px 0 6px;font-size:18px}.pol p{color:var(--mu)}
-@media(prefers-reduced-motion:reduce){*:not(.mq>div):not(.rvl):not(#intro):not(#intro *){animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*:not(.mq>div):not(.sbi){animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* v3 */
 .w{position:relative}
 .orb{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;filter:blur(90px);opacity:.42;background:radial-gradient(closest-side,rgb(var(--c)),transparent);animation:od 22s ease-in-out infinite alternate}
@@ -653,7 +653,7 @@ html.rm .wsx-t,html.rm .wsx-t:before{animation:none!important}
 
 /* status polish */
 .sx2{padding-top:104px}
-.sbn{margin-top:0;padding:46px 44px;border-radius:28px;border:1px solid rgba(255,255,255,.09);background:radial-gradient(120% 140% at 0% 0%,rgba(255,50,90,.13),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px -40px rgba(255,40,80,.35)}
+.sbn{margin-top:0;gap:22px;padding:46px 44px;border-radius:28px;border:1px solid rgba(255,255,255,.09);background:radial-gradient(120% 140% at 0% 0%,rgba(255,50,90,.13),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px -40px rgba(255,40,80,.35)}
 .seb{font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgb(255 108 133);margin-bottom:10px}
 .sbt h2{font-size:clamp(28px,3.6vw,40px);font-weight:650}.sbt p{font-size:15.5px;line-height:1.55}
 .sbi{width:60px;height:60px}.sbu{top:22px;right:24px}
@@ -668,11 +668,13 @@ html.rm .wsx-t,html.rm .wsx-t:before{animation:none!important}
 @media(max-width:860px){.sx2{padding-top:90px}.sbn{padding:30px 22px}}
 .sx2{padding-top:30px}@media(max-width:860px){.sx2{padding-top:20px}}
 
-.sbi{animation:sbr 3.6s ease-in-out infinite}.sbi i:after{box-shadow:0 0 16px #7dffb0;animation:sbd 3.6s ease-in-out infinite}.sbn.warn .sbi i:after{box-shadow:0 0 16px #ffc85a}
-@keyframes sbr{0%,100%{box-shadow:0 0 0 0 rgba(125,255,176,.0)}50%{box-shadow:0 0 0 14px rgba(125,255,176,.1)}}
-@keyframes sbd{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
-html.rm .sbi,html.rm .sbi i:after,html.scr .sbi,html.scr .sbi i:after{animation:none}
-@media(prefers-reduced-motion:reduce){.sbi,.sbi i:after{animation:none}}
+.sbn .sbi{width:16px;height:16px;border-radius:50%;background:#7dffb0;box-shadow:0 0 0 0 rgba(125,255,176,.55),0 0 14px rgba(125,255,176,.7);animation:sbb 2.8s ease-in-out infinite;display:block;place-items:unset}
+.sbn .sbi i{display:none}
+.sbn.warn .sbi{background:#ffc85a;box-shadow:0 0 0 0 rgba(255,200,90,.55),0 0 14px rgba(255,200,90,.7)}
+@keyframes sbb{0%,100%{transform:scale(.8);opacity:.75;box-shadow:0 0 0 0 rgba(125,255,176,.0),0 0 8px rgba(125,255,176,.45)}50%{transform:scale(1.15);opacity:1;box-shadow:0 0 0 9px rgba(125,255,176,.12),0 0 22px rgba(125,255,176,.9)}}
+.sbn.warn .sbi{animation-name:sbw}
+@keyframes sbw{0%,100%{transform:scale(.8);opacity:.75;box-shadow:0 0 0 0 rgba(255,200,90,0),0 0 8px rgba(255,200,90,.45)}50%{transform:scale(1.15);opacity:1;box-shadow:0 0 0 9px rgba(255,200,90,.12),0 0 22px rgba(255,200,90,.9)}}
+html.rm .sbn .sbi{animation:none}
 </style><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=Outfit:wght@200;300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="canonical" href="https://sepulchre.lol/">
