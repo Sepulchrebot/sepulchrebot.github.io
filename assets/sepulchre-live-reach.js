@@ -3,7 +3,7 @@
   'use strict';
   const BOT_ID = '1562563131580878969';
   const RAW_URL = 'https://raw.githubusercontent.com/Sepulchrebot/sepulchrebot.github.io/bot-reach-data/bot-stats.json';
-  const STALE_MS = 75 * 60 * 1000;
+  const STALE_MS = 6 * 60 * 60 * 1000;
   const REFRESH_MS = 60 * 1000;
   const number = new Intl.NumberFormat('en-US');
   const validCount = value => Number.isSafeInteger(value) && value >= 0;
