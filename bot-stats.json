@@ -2,7 +2,7 @@
   "schema": 1,
   "application_id": "1562563131580878969",
   "servers": 12,
-  "members_total": 1668,
-  "updated_at": "2026-12-06T21:24:25Z",
+  "members_total": 1669,
+  "updated_at": "2026-12-06T22:23:24Z",
   "definition": "members_total sums server member counts and may include duplicates across servers"
 }
