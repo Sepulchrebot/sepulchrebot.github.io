@@ -684,6 +684,9 @@ html.rm .sbn .sbi{animation:none}
 .sv i{background:none!important;border:0!important;box-shadow:none!important;width:34px;height:34px;color:#ff8aa0;filter:drop-shadow(0 0 6px rgba(255,60,95,.75)) drop-shadow(0 0 16px rgba(255,40,80,.45))}
 .sv{padding:6px 22px 6px 6px;gap:10px;transition:filter .3s}.sv:hover i{color:#fff;filter:drop-shadow(0 0 8px rgba(255,120,145,.95)) drop-shadow(0 0 22px rgba(255,40,80,.7))}
 .mq>div:has(.sv){animation-duration:60s!important}.mq.rev>div:has(.sv){animation-duration:68s!important}
+/* icon tiles: glow only, no panel */
+.ib,.sc2 em{background:none!important;border:0!important;box-shadow:none!important;color:#ff8aa0;filter:drop-shadow(0 0 7px rgba(255,60,95,.8)) drop-shadow(0 0 20px rgba(255,40,80,.5));transition:filter .3s,color .3s}
+.card:hover .ib,.sc2:hover em{color:#fff;filter:drop-shadow(0 0 9px rgba(255,130,155,.95)) drop-shadow(0 0 26px rgba(255,40,80,.75))}
 </style><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=Outfit:wght@200;300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="canonical" href="https://sepulchre.lol/">
@@ -1218,6 +1221,14 @@ let mq3=0;addEventListener('scroll',()=>{if(mq3)return;mq3=requestAnimationFrame
 wc();sigil();mbu()}
 
 addEventListener('hashchange',()=>{document.body.classList.remove('mqp');route();reveal()});onScroll();route();initDots();animReach();intro().then(()=>{window._rs&&window._rs();initExtra();initFx();initPend();initHi();reveal();requestAnimationFrame(()=>mvhl($('a.on',its)))});
+
+/* gliding wheel scroll: eased, time-based; scrollbar drags, keys and anchors resync instead of fighting it */
+(()=>{if(matchMedia('(pointer:coarse)').matches)return;const H=document.documentElement;let cur=scrollY,tgt=scrollY,raf=0,t0=0;
+const tick=ts=>{const dt=Math.min(50,ts-t0||16);t0=ts;const d=tgt-cur;if(Math.abs(d)<.3){cur=tgt;scrollTo(0,cur);raf=0;return}cur+=d*(1-Math.exp(-dt/120));scrollTo(0,cur);raf=requestAnimationFrame(tick)};
+addEventListener('wheel',e=>{if(e.ctrlKey||e.defaultPrevented||H.classList.contains('rm'))return;for(let el=e.target;el&&el!==document.body&&el!==H;el=el.parentElement){const o=getComputedStyle(el).overflowY;if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+1)return}
+e.preventDefault();const dy=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;if(!raf){cur=tgt=scrollY;t0=0}tgt=Math.max(0,Math.min(H.scrollHeight-innerHeight,tgt+dy));if(!raf)raf=requestAnimationFrame(tick)},{passive:false});
+addEventListener('scroll',()=>{if(Math.abs(scrollY-cur)>2){cancelAnimationFrame(raf);raf=0;cur=tgt=scrollY}},{passive:true});
+})();
 
 </script><script defer src="assets/sepulchre-live-reach.js?v=5"></script>
 </body></html>
