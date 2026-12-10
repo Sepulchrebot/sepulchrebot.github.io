@@ -683,7 +683,7 @@ html.rm .sbn .sbi{animation:none}
 /* marquee rows: icon + text only, glowing, slower */
 .sv i{background:none!important;border:0!important;box-shadow:none!important;width:34px;height:34px;color:#ff8aa0;filter:drop-shadow(0 0 6px rgba(255,60,95,.75)) drop-shadow(0 0 16px rgba(255,40,80,.45))}
 .sv{padding:6px 22px 6px 6px;gap:10px;transition:filter .3s}.sv:hover i{color:#fff;filter:drop-shadow(0 0 8px rgba(255,120,145,.95)) drop-shadow(0 0 22px rgba(255,40,80,.7))}
-.mq>div{animation-duration:95s!important}.mq.rev>div{animation-duration:110s!important}
+.mq>div:has(.sv){animation-duration:60s!important}.mq.rev>div:has(.sv){animation-duration:68s!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=Outfit:wght@200;300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="canonical" href="https://sepulchre.lol/">
@@ -796,7 +796,7 @@ si.onkeydown=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowDown'||e.key=
 if(!window._dkk){window._dkk=1;addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&$('#dks')){e.preventDefault();$('#dks').click()}})}}
 
 const CI={'Server setup':'bolt','Moderation and safety':'shield','Tickets and embeds':'ticket','Community':'users','Voice':'hash','Fun and games':'gift','Utility':'search'};const CMDN=CMDS.length,CMDR=24;
-const pills=r=>{const L=CMDS.map(c=>[c[2],c[0]]);const x=(r?[...L].reverse():L);const row=x.concat(x);return `<div class="mq ${r?'rev':''}" style="margin-top:14px"><div style="animation-duration:${r?480:430}s">${row.map(t=>`<span class="pl cm">${ic(CI[t[1]]||'hash',16)}${t[0]}</span>`).join('')}</div></div>`};
+const pills=r=>{const L=CMDS.map(c=>[c[2],c[0]]);const x=(r?[...L].reverse():L);const row=x.concat(x);return `<div class="mq ${r?'rev':''}" style="margin-top:14px"><div style="animation-duration:${r?3500:3200}s">${row.map(t=>`<span class="pl cm">${ic(CI[t[1]]||'hash',16)}${t[0]}</span>`).join('')}</div></div>`};
 const btns=()=>`<a class="bp big" href="#purchase">${MONEY(19)}Purchase</a><a class="bw big" href="${INV}" target="_blank" rel="noopener">${DC}Add to Discord</a>`;
 
 const W3={ty:0,tx:0,sp:0,fl:0};
