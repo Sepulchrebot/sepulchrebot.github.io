@@ -3,6 +3,6 @@
   "application_id": "1562563131580878969",
   "servers": 14,
   "members_total": 3286,
-  "updated_at": "2026-12-10T20:28:24Z",
+  "updated_at": "2026-12-10T21:52:43Z",
   "definition": "members_total sums server member counts and may include duplicates across servers"
 }
