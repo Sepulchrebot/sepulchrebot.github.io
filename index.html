@@ -776,7 +776,7 @@ const set=(id,t,c)=>{const e=document.getElementById(id);if(e){e.textContent=t;i
 const ago=ms=>{const m=Math.round(ms/6e4);return m<1?'just now':m<60?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
 let feed=null,dis=null,t0=Date.now();
 const paint=()=>{if(!document.getElementById('sbn')){clearInterval(window._stT);return}
-const st=feed==='x'?0:feed?(Date.now()-Date.parse(feed.updated_at)<8*36e5?2:1):-1,dn=dis&&dis!=='x'?dis.status.indicator:null;
+const st=feed==='x'?0:feed?(Date.now()-Date.parse(feed.updated_at)<36*36e5?2:1):-1,dn=dis&&dis!=='x'?dis.status.indicator:null;
 const bad=dn&&dn!=='none',stale=st===1;
 const bn=document.getElementById('sbn');bn.classList.toggle('warn',!!(bad||stale));
 set('sh',bad?'Discord is reporting issues':stale?'Stats feed is delayed':dn||st===2?'All monitored systems operational':'Checking systems…');
@@ -1230,5 +1230,5 @@ e.preventDefault();const dy=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY
 addEventListener('scroll',()=>{if(Math.abs(scrollY-cur)>2){cancelAnimationFrame(raf);raf=0;cur=tgt=scrollY}},{passive:true});
 })();
 
-</script><script defer src="assets/sepulchre-live-reach.js?v=5"></script>
+</script><script defer src="assets/sepulchre-live-reach.js?v=6"></script>
 </body></html>
